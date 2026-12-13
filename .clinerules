@@ -3,4 +3,16 @@
 1. **Tag/Release Immutability**
    - Never overwrite, delete, or force-push existing Git tags (e.g., v0.1.2-test) or GitHub Releases.
    - When creating new testable builds:
-     a. Run: `.\
+     a. Run: `.\gradlew.bat clean build -x test`
+     b. Update `mod_version` in `gradle.properties` to match the intended release version
+     c. Ensure built JAR filename matches the release tag (e.g., `bobquest-0.1.3-alpha.2.jar`)
+     d. Tag and push with: `git tag -a v0.1.3-alpha.2 -m "Release v0.1.3-alpha.2"` and `git push origin v0.1.3-alpha.2`
+
+2. **Version Consistency**
+   - All built JAR files must have the same version number as the release tag
+   - The mod version in `gradle.properties` should be updated before building for each new alpha release
+   - For incremental alpha versions like v0.1.3-alpha.N, ensure `mod_version=0.1.3-alpha.N` is set
+
+3. **Build Process**
+   - When building locally, use: `.\gradlew.bat clean build -x test -Pmod_version=0.1.3-alpha.2`
+   - When building via GitHub Actions, the workflow will extract tag version and pass it to Gradle

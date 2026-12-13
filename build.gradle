@@ -14,7 +14,10 @@ tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
-version = mod_version
+// Handle mod_version from command line or fallback to gradle.properties
+def modVersion = project.hasProperty('mod_version') ? project.mod_version : project.mod_version
+
+version = modVersion
 group = mod_group_id
 
 sourceSets.main.resources {
