@@ -1,0 +1,6 @@
+# Standing Rules for BobQuest Development
+
+1. **Tag/Release Immutability**
+   - Never overwrite, delete, or force-push existing Git tags (e.g., v0.1.2-test) or GitHub Releases.
+   - When creating new testable builds:
+     a. Run: `.\
